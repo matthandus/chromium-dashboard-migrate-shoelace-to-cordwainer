@@ -142,7 +142,7 @@ describe('chromedash-review-status-icon', () => {
     );
     assert.exists(component);
     assert.instanceOf(component, ChromedashReviewStatusIcon);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(icon.getAttribute('name'), null);
   });
@@ -152,7 +152,7 @@ describe('chromedash-review-status-icon', () => {
     const component = await fixture(COMPONENT_HTML);
     assert.exists(component);
     assert.instanceOf(component, ChromedashReviewStatusIcon);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(icon.getAttribute('name'), null);
   });
@@ -162,7 +162,7 @@ describe('chromedash-review-status-icon', () => {
     const component = await fixture(COMPONENT_HTML);
     assert.exists(component);
     assert.instanceOf(component, ChromedashReviewStatusIcon);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(icon.getAttribute('name'), null);
   });
@@ -174,7 +174,7 @@ describe('chromedash-review-status-icon', () => {
     const component = await fixture(COMPONENT_HTML);
     assert.exists(component);
     assert.instanceOf(component, ChromedashReviewStatusIcon);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(icon.getAttribute('name'), 'arrow_circle_right_20px');
   });
@@ -192,7 +192,7 @@ describe('chromedash-review-status-icon', () => {
     const component = await fixture(COMPONENT_HTML);
     assert.exists(component);
     assert.instanceOf(component, ChromedashReviewStatusIcon);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(icon.getAttribute('name'), 'pending_20px');
   });
@@ -210,7 +210,7 @@ describe('chromedash-review-status-icon', () => {
     const component = await fixture(COMPONENT_HTML);
     assert.exists(component);
     assert.instanceOf(component, ChromedashReviewStatusIcon);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(icon.getAttribute('name'), 'pending_20px');
   });
@@ -228,7 +228,7 @@ describe('chromedash-review-status-icon', () => {
     const component = await fixture(COMPONENT_HTML);
     assert.exists(component);
     assert.instanceOf(component, ChromedashReviewStatusIcon);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(icon.getAttribute('name'), 'autorenew_20px');
   });
@@ -247,7 +247,7 @@ describe('chromedash-review-status-icon', () => {
     const component = await fixture(COMPONENT_HTML);
     assert.exists(component);
     assert.instanceOf(component, ChromedashReviewStatusIcon);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(icon.getAttribute('name'), 'check_circle_filled_20px');
   });
@@ -265,7 +265,7 @@ describe('chromedash-review-status-icon', () => {
     const component = await fixture(COMPONENT_HTML);
     assert.exists(component);
     assert.instanceOf(component, ChromedashReviewStatusIcon);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(icon.getAttribute('name'), 'block_20px');
   });
@@ -277,7 +277,7 @@ describe('chromedash-review-status-icon', () => {
     const component = await fixture(COMPONENT_HTML_PSA);
     assert.exists(component);
     assert.instanceOf(component, ChromedashReviewStatusIcon);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(icon.getAttribute('name'), 'arrow_circle_right_20px');
   });
@@ -296,7 +296,7 @@ describe('chromedash-review-status-icon', () => {
     const component = await fixture(COMPONENT_HTML_PSA);
     assert.exists(component);
     assert.instanceOf(component, ChromedashReviewStatusIcon);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(
       icon.getAttribute('name'),
@@ -316,7 +316,7 @@ describe('chromedash-review-status-icon', () => {
       .resolves({gates: [GATE_API_APPROVED]});
 
     const component = await fixture<ChromedashReviewStatusIcon>(COMPONENT_HTML);
-    let icon = component.shadowRoot!.querySelector('sl-icon');
+    let icon = component.shadowRoot!.querySelector('cw-icon');
     assert.equal(icon!.getAttribute('name'), 'arrow_circle_right_20px');
 
     component.feature = {
@@ -328,7 +328,7 @@ describe('chromedash-review-status-icon', () => {
     await new Promise(r => setTimeout(r, 0));
     await component.updateComplete;
 
-    icon = component.shadowRoot!.querySelector('sl-icon');
+    icon = component.shadowRoot!.querySelector('cw-icon');
     assert.equal(icon!.getAttribute('name'), 'check_circle_filled_20px');
   });
 
@@ -340,7 +340,7 @@ describe('chromedash-review-status-icon', () => {
       ></chromedash-review-status-icon>`
     );
     assert.isTrue(getGatesStub.notCalled);
-    const icon = component.shadowRoot!.querySelector('sl-icon');
+    const icon = component.shadowRoot!.querySelector('cw-icon');
     assert.exists(icon);
     assert.equal(icon.getAttribute('name'), 'block_20px');
   });
@@ -354,7 +354,7 @@ describe('chromedash-review-status-icon', () => {
     )) as ChromedashReviewStatusIcon;
     assert.isTrue(getGatesStub.notCalled);
     assert.isNull(
-      component.shadowRoot!.querySelector('sl-icon')!.getAttribute('name')
+      component.shadowRoot!.querySelector('cw-icon')!.getAttribute('name')
     );
 
     // When the parent's gates arrive, the icon updates.
@@ -364,7 +364,7 @@ describe('chromedash-review-status-icon', () => {
     ] as GateDict[];
     await component.updateComplete;
     assert.equal(
-      component.shadowRoot!.querySelector('sl-icon')!.getAttribute('name'),
+      component.shadowRoot!.querySelector('cw-icon')!.getAttribute('name'),
       'arrow_circle_right_20px'
     );
     assert.isTrue(getGatesStub.notCalled);
@@ -378,7 +378,7 @@ describe('chromedash-review-status-icon', () => {
       ></chromedash-review-status-icon>`
     )) as ChromedashReviewStatusIcon;
     assert.equal(
-      component.shadowRoot!.querySelector('sl-icon')!.getAttribute('name'),
+      component.shadowRoot!.querySelector('cw-icon')!.getAttribute('name'),
       'block_20px'
     );
 
@@ -386,7 +386,7 @@ describe('chromedash-review-status-icon', () => {
     component.feature = {...FEATURE, roadmap_stage_ids: [999999]};
     await component.updateComplete;
     assert.isNull(
-      component.shadowRoot!.querySelector('sl-icon')!.getAttribute('name')
+      component.shadowRoot!.querySelector('cw-icon')!.getAttribute('name')
     );
     assert.isTrue(getGatesStub.notCalled);
   });

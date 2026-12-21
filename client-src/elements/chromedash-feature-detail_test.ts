@@ -192,7 +192,7 @@ describe('chromedash-feature-detail', () => {
 
     async function buttonLabels(template): Promise<string[]> {
       const el = await fixture(html`<div>${template}</div>`);
-      return [...el.querySelectorAll('sl-button')].map(b =>
+      return [...el.querySelectorAll('cw-button')].map(b =>
         b.textContent!.trim()
       );
     }
@@ -232,7 +232,7 @@ describe('chromedash-feature-detail', () => {
     });
   });
 
-  it('scrolls the stage <sl-details> into view in initializeGateColumn', async () => {
+  it('scrolls the stage <cw-details> into view in initializeGateColumn', async () => {
     const originalSearch = window.location.search;
     window.history.replaceState({}, '', '?gate=99');
     const scrollSpy = sinon.spy(Element.prototype, 'scrollIntoView');

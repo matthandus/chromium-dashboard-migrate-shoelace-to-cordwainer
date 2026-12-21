@@ -17,11 +17,11 @@
 import {assert, fixture} from '@open-wc/testing';
 import {html} from 'lit';
 import sinon from 'sinon';
-import '@shoelace-style/shoelace/dist/components/dialog/dialog.js';
-import '@shoelace-style/shoelace/dist/components/input/input.js';
-import '@shoelace-style/shoelace/dist/components/select/select.js';
-import '@shoelace-style/shoelace/dist/components/option/option.js';
-import {SlInput, SlSelect} from '@shoelace-style/shoelace';
+import '@cordwainer/cw-elements/dist/components/dialog/dialog.js';
+import '@cordwainer/cw-elements/dist/components/input/input.js';
+import '@cordwainer/cw-elements/dist/components/select/select.js';
+import '@cordwainer/cw-elements/dist/components/option/option.js';
+import {CwInput, CwSelect} from '@cordwainer/cw-elements';
 import {
   ChromeStatusClient,
   Feature,
@@ -646,7 +646,7 @@ describe('preflight functions', () => {
       );
       await component.updateComplete;
 
-      const buttons = component.shadowRoot!.querySelectorAll('sl-button');
+      const buttons = component.shadowRoot!.querySelectorAll('cw-button');
       const proceedButton = buttons[0] as HTMLElement;
       assert.include(proceedButton.textContent, 'Proceed');
 
@@ -676,7 +676,7 @@ describe('preflight functions', () => {
       );
       await component.updateComplete;
 
-      const buttons = component.shadowRoot!.querySelectorAll('sl-button');
+      const buttons = component.shadowRoot!.querySelectorAll('cw-button');
       const cancelButton = buttons[1] as HTMLElement;
       assert.include(cancelButton.textContent, 'Cancel');
 
@@ -705,7 +705,7 @@ describe('preflight functions', () => {
       await component.updateComplete;
 
       const buttons = Array.from(
-        component.shadowRoot!.querySelectorAll('sl-button')
+        component.shadowRoot!.querySelectorAll('cw-button')
       ).map(b => b.textContent?.trim());
       assert.deepEqual(buttons, ['Cancel']);
     });
@@ -931,7 +931,7 @@ describe('preflight functions', () => {
         );
         await component.updateComplete;
 
-        assert.isEmpty(component.shadowRoot!.querySelectorAll('sl-select'));
+        assert.isEmpty(component.shadowRoot!.querySelectorAll('cw-select'));
         for (const valRow of component.shadowRoot!.querySelectorAll(
           'tr.feature-values'
         )) {
@@ -962,7 +962,7 @@ describe('preflight functions', () => {
         );
 
         const buttons = Array.from(
-          component.shadowRoot!.querySelectorAll('sl-button')
+          component.shadowRoot!.querySelectorAll('cw-button')
         ).map(b => b.textContent?.trim());
         assert.deepEqual(buttons, ['Proceed', 'Cancel']);
       });
@@ -1008,7 +1008,7 @@ describe('preflight functions', () => {
         await component.updateComplete;
 
         const selects =
-          component.shadowRoot!.querySelectorAll<SlSelect>('sl-select');
+          component.shadowRoot!.querySelectorAll<CwSelect>('cw-select');
         assert.equal(selects.length, 5);
         assert.equal(selects[0].dataset.pi, 'Motivation');
         assert.equal(Number(selects[0].value), PROGRESS_VOTE_STATE.VERIFIED);
@@ -1029,7 +1029,7 @@ describe('preflight functions', () => {
         assert.equal(Number(selects[4].value), PROGRESS_VOTE_STATE.NA);
         assert.isTrue(selects[4].classList.contains('na'));
 
-        const options = selects[0].querySelectorAll('sl-option');
+        const options = selects[0].querySelectorAll('cw-option');
         assert.equal(options.length, 5);
 
         // Explainer is READY_FOR_REVIEW and user can vote, so its valueRow is shown
@@ -1078,7 +1078,7 @@ describe('preflight functions', () => {
           assert.equal(getComputedStyle(fbRow).display, 'none');
         }
 
-        const buttons = component.shadowRoot!.querySelectorAll('sl-button');
+        const buttons = component.shadowRoot!.querySelectorAll('cw-button');
         assert.equal(buttons.length, 3);
         const saveButton = buttons[2];
         assert.equal(saveButton.textContent?.trim(), 'Save');
@@ -1104,17 +1104,17 @@ describe('preflight functions', () => {
         );
         await component.updateComplete;
 
-        const explainerSelect = component.shadowRoot!.querySelector<SlSelect>(
-          'sl-select[data-pi="Explainer"]'
+        const explainerSelect = component.shadowRoot!.querySelector<CwSelect>(
+          'cw-select[data-pi="Explainer"]'
         )!;
         const getSaveButton = () =>
-          component.shadowRoot!.querySelectorAll('sl-button')[2];
+          component.shadowRoot!.querySelectorAll('cw-button')[2];
 
         assert.isTrue(getSaveButton().hasAttribute('disabled'));
         assert.isTrue(explainerSelect.classList.contains('not_started'));
 
         explainerSelect.value = String(PROGRESS_VOTE_STATE.VERIFIED);
-        explainerSelect.dispatchEvent(new CustomEvent('sl-change'));
+        explainerSelect.dispatchEvent(new CustomEvent('cw-change'));
         await component.updateComplete;
 
         assert.isFalse(getSaveButton().hasAttribute('disabled'));
@@ -1191,7 +1191,7 @@ describe('preflight functions', () => {
         );
         assert.equal(getComputedStyle(valueCells[0]).borderTopStyle, 'none');
 
-        const explainerInput = component.shadowRoot!.querySelector<SlInput>(
+        const explainerInput = component.shadowRoot!.querySelector<CwInput>(
           '.feedback-widget[data-pi="Explainer"]'
         );
         assert.isNotNull(explainerInput);
@@ -1214,7 +1214,7 @@ describe('preflight functions', () => {
           'table-row'
         );
 
-        const motivationInput = component.shadowRoot!.querySelector<SlInput>(
+        const motivationInput = component.shadowRoot!.querySelector<CwInput>(
           '.feedback-widget[data-pi="Motivation"]'
         );
         assert.isNotNull(motivationInput);
@@ -1271,7 +1271,7 @@ describe('preflight functions', () => {
         );
         await component.updateComplete;
 
-        const explainerSelect = component.shadowRoot!.querySelector<SlSelect>(
+        const explainerSelect = component.shadowRoot!.querySelector<CwSelect>(
           '.state-widget[data-pi="Explainer"]'
         )!;
         const explainerDetails =
@@ -1286,14 +1286,14 @@ describe('preflight functions', () => {
 
         // Selecting VERIFIED does not auto-expand.
         explainerSelect.value = String(PROGRESS_VOTE_STATE.VERIFIED);
-        explainerSelect.dispatchEvent(new CustomEvent('sl-change'));
+        explainerSelect.dispatchEvent(new CustomEvent('cw-change'));
         await component.updateComplete;
         assert.isFalse(explainerDetails.open);
         assert.equal(getComputedStyle(explainerFeedbackRow).display, 'none');
 
         // Selecting NEEDS_WORK auto-expands the item and reveals the feedback row.
         explainerSelect.value = String(PROGRESS_VOTE_STATE.NEEDS_WORK);
-        explainerSelect.dispatchEvent(new CustomEvent('sl-change'));
+        explainerSelect.dispatchEvent(new CustomEvent('cw-change'));
         await component.updateComplete;
         assert.isTrue(explainerDetails.open);
         assert.equal(
@@ -1302,7 +1302,7 @@ describe('preflight functions', () => {
         );
 
         // Dispatching NEEDS_WORK again when already expanded keeps it expanded.
-        explainerSelect.dispatchEvent(new CustomEvent('sl-change'));
+        explainerSelect.dispatchEvent(new CustomEvent('cw-change'));
         await component.updateComplete;
         assert.isTrue(explainerDetails.open);
         assert.equal(
@@ -1342,14 +1342,14 @@ describe('preflight functions', () => {
         await component.updateComplete;
 
         const getSaveButton = () =>
-          component.shadowRoot!.querySelectorAll('sl-button')[2];
+          component.shadowRoot!.querySelectorAll('cw-button')[2];
         assert.isTrue(getSaveButton().hasAttribute('disabled'));
 
-        const explainerFeedback = component.shadowRoot!.querySelector<SlInput>(
+        const explainerFeedback = component.shadowRoot!.querySelector<CwInput>(
           '.feedback-widget[data-pi="Explainer"]'
         )!;
         explainerFeedback.value = '  Updated feedback text  ';
-        explainerFeedback.dispatchEvent(new CustomEvent('sl-change'));
+        explainerFeedback.dispatchEvent(new CustomEvent('cw-change'));
         await component.updateComplete;
 
         assert.isFalse(getSaveButton().hasAttribute('disabled'));
@@ -1410,29 +1410,29 @@ describe('preflight functions', () => {
           );
           await component.updateComplete;
 
-          const explainerSelect = component.shadowRoot!.querySelector<SlSelect>(
+          const explainerSelect = component.shadowRoot!.querySelector<CwSelect>(
             '.state-widget[data-pi="Explainer"]'
           )!;
-          const specLinkSelect = component.shadowRoot!.querySelector<SlSelect>(
+          const specLinkSelect = component.shadowRoot!.querySelector<CwSelect>(
             '.state-widget[data-pi="Spec link"]'
           )!;
 
           explainerSelect.value = String(PROGRESS_VOTE_STATE.VERIFIED);
-          explainerSelect.dispatchEvent(new CustomEvent('sl-change'));
+          explainerSelect.dispatchEvent(new CustomEvent('cw-change'));
           specLinkSelect.value = String(PROGRESS_VOTE_STATE.NEEDS_WORK);
-          specLinkSelect.dispatchEvent(new CustomEvent('sl-change'));
+          specLinkSelect.dispatchEvent(new CustomEvent('cw-change'));
           await component.updateComplete;
 
           // Spec link auto-expanded on NEEDS_WORK; enter feedback with whitespace.
-          const specLinkFeedback = component.shadowRoot!.querySelector<SlInput>(
+          const specLinkFeedback = component.shadowRoot!.querySelector<CwInput>(
             '.feedback-widget[data-pi="Spec link"]'
           )!;
           specLinkFeedback.value = '  Please fix broken anchor  ';
-          specLinkFeedback.dispatchEvent(new CustomEvent('sl-change'));
+          specLinkFeedback.dispatchEvent(new CustomEvent('cw-change'));
           await component.updateComplete;
 
           const getSaveButton = () =>
-            component.shadowRoot!.querySelectorAll('sl-button')[2];
+            component.shadowRoot!.querySelectorAll('cw-button')[2];
           getSaveButton().click();
           await component.updateComplete;
 
@@ -1501,7 +1501,7 @@ describe('preflight functions', () => {
         );
         await component.updateComplete;
 
-        const explainerFeedback = component.shadowRoot!.querySelector<SlInput>(
+        const explainerFeedback = component.shadowRoot!.querySelector<CwInput>(
           '.feedback-widget[data-pi="Explainer"]'
         )!;
         const innerInput =
@@ -1511,14 +1511,14 @@ describe('preflight functions', () => {
         assert.equal(explainerFeedback.value, '');
 
         explainerFeedback.value = 'Feedback for feature 1';
-        explainerFeedback.dispatchEvent(new CustomEvent('sl-input'));
-        explainerFeedback.dispatchEvent(new CustomEvent('sl-change'));
+        explainerFeedback.dispatchEvent(new CustomEvent('cw-input'));
+        explainerFeedback.dispatchEvent(new CustomEvent('cw-change'));
         await component.updateComplete;
         await explainerFeedback.updateComplete;
         assert.equal(innerInput.value, 'Feedback for feature 1');
 
         const saveButton =
-          component.shadowRoot!.querySelectorAll('sl-button')[2];
+          component.shadowRoot!.querySelectorAll('cw-button')[2];
         saveButton.click();
         await new Promise(resolve => setTimeout(resolve, 0));
         await component.updateComplete;
@@ -1573,7 +1573,7 @@ describe('preflight functions', () => {
         // 4. Edit that feedback, then open a feature whose progress has null feedback:
         // sl-input should be cleared.
         explainerFeedback.value = 'Unsaved edited feedback';
-        explainerFeedback.dispatchEvent(new CustomEvent('sl-input'));
+        explainerFeedback.dispatchEvent(new CustomEvent('cw-input'));
         await component.updateComplete;
 
         component.openWithContext(
@@ -1617,7 +1617,7 @@ describe('preflight functions', () => {
         await explainerFeedback.updateComplete;
 
         explainerFeedback.value = 'Modified then cancelled';
-        explainerFeedback.dispatchEvent(new CustomEvent('sl-change'));
+        explainerFeedback.dispatchEvent(new CustomEvent('cw-change'));
         await component.updateComplete;
         component.handleCancel();
 
@@ -1668,30 +1668,30 @@ describe('preflight functions', () => {
         );
         await component.updateComplete;
 
-        const explainerFeedback = component.shadowRoot!.querySelector<SlInput>(
+        const explainerFeedback = component.shadowRoot!.querySelector<CwInput>(
           '.feedback-widget[data-pi="Explainer"]'
         )!;
-        const motivationFeedback = component.shadowRoot!.querySelector<SlInput>(
+        const motivationFeedback = component.shadowRoot!.querySelector<CwInput>(
           '.feedback-widget[data-pi="Motivation"]'
         )!;
-        const specLinkSelect = component.shadowRoot!.querySelector<SlSelect>(
+        const specLinkSelect = component.shadowRoot!.querySelector<CwSelect>(
           '.state-widget[data-pi="Spec link"]'
         )!;
 
         // Type feedback on Explainer (firing sl-input) and clear feedback on Motivation.
         explainerFeedback.value = 'In-progress feedback';
-        explainerFeedback.dispatchEvent(new CustomEvent('sl-input'));
+        explainerFeedback.dispatchEvent(new CustomEvent('cw-input'));
         motivationFeedback.value = '';
-        motivationFeedback.dispatchEvent(new CustomEvent('sl-input'));
+        motivationFeedback.dispatchEvent(new CustomEvent('cw-input'));
         await component.updateComplete;
 
         const saveButton =
-          component.shadowRoot!.querySelectorAll('sl-button')[2];
+          component.shadowRoot!.querySelectorAll('cw-button')[2];
         assert.isFalse(saveButton.hasAttribute('disabled'));
 
         // Trigger a re-render via another status menu change.
         specLinkSelect.value = String(PROGRESS_VOTE_STATE.VERIFIED);
-        specLinkSelect.dispatchEvent(new CustomEvent('sl-change'));
+        specLinkSelect.dispatchEvent(new CustomEvent('cw-change'));
         await component.updateComplete;
         await explainerFeedback.updateComplete;
         await motivationFeedback.updateComplete;
@@ -1705,7 +1705,7 @@ describe('preflight functions', () => {
       const component = await fixture<ChromedashPreflightDialog>(
         html`<chromedash-preflight-dialog></chromedash-preflight-dialog>`
       );
-      const dialog = component.shadowRoot!.querySelector('sl-dialog')!;
+      const dialog = component.shadowRoot!.querySelector('cw-dialog')!;
       await dialog.updateComplete;
       const dialogBody =
         dialog.shadowRoot!.querySelector<HTMLElement>('[part="body"]')!;
@@ -1717,7 +1717,7 @@ describe('preflight functions', () => {
           dialog.addEventListener(eventName, () => resolve(), {once: true})
         );
 
-      const firstShow = waitForDialogEvent('sl-after-show');
+      const firstShow = waitForDialogEvent('cw-after-show');
       component.openWithContext(
         baseUser,
         feature,
@@ -1736,11 +1736,11 @@ describe('preflight functions', () => {
       assert.isAbove(dialogBody.scrollTop, 0);
 
       // Close the dialog completely, then reopen it.
-      const hideDone = waitForDialogEvent('sl-after-hide');
+      const hideDone = waitForDialogEvent('cw-after-hide');
       component.handleCancel();
       await hideDone;
 
-      const secondShow = waitForDialogEvent('sl-after-show');
+      const secondShow = waitForDialogEvent('cw-after-show');
       component.openWithContext(
         baseUser,
         feature,

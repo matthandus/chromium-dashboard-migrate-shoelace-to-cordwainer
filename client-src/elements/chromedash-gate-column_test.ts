@@ -16,7 +16,7 @@
 
 import {html} from 'lit';
 import {assert, fixture} from '@open-wc/testing';
-import '@shoelace-style/shoelace/dist/components/dialog/dialog.js';
+import '@cordwainer/cw-elements/dist/components/dialog/dialog.js';
 import {
   Action,
   ChromedashGateColumn,

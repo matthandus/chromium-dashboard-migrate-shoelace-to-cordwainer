@@ -29,12 +29,12 @@ test('edit origin trial stage', async ({page}) => {
 
   // Select stage to create.
   // We wait for the select element to be ready before interacting.
-  const stageSelect = page.locator('sl-select#stage_create_select');
+  const stageSelect = page.locator('cw-select#stage_create_select');
   await stageSelect.click();
 
   // Click the origin trial stage option.
   const originTrialStageOption = page.locator(
-    'sl-select sl-option[value="150"]'
+    'cw-select cw-option[value="150"]'
   );
   await expect(originTrialStageOption).toBeVisible();
   await originTrialStageOption.click();
@@ -43,11 +43,11 @@ test('edit origin trial stage', async ({page}) => {
   await page.getByRole('button', {name: 'Create stage'}).click();
 
   // Edit the Origin Trial (1) stage
-  const originTrialPanel = page.locator('sl-details[summary="Origin Trial"]');
+  const originTrialPanel = page.locator('cw-details[summary="Origin Trial"]');
   await originTrialPanel.click();
 
   const editFieldsButton = originTrialPanel.locator(
-    'sl-button[href^="/guide/stage"]'
+    'cw-button[href^="/guide/stage"]'
   );
   // Ensure the panel animation is done and button is visible
   await expect(editFieldsButton).toBeVisible();
@@ -106,12 +106,12 @@ test('edit origin trial stage', async ({page}) => {
 
   // Edit the Origin Trial (2) stage
   const originTrial2Panel = page.locator(
-    'sl-details[summary="Origin Trial 2"]'
+    'cw-details[summary="Origin Trial 2"]'
   );
   await originTrial2Panel.click();
 
   const editFieldsButton2 = originTrial2Panel.locator(
-    'sl-button[href^="/guide/stage"]'
+    'cw-button[href^="/guide/stage"]'
   );
   await expect(editFieldsButton2).toBeVisible();
   await editFieldsButton2.click();
@@ -138,13 +138,13 @@ test('edit origin trial stage', async ({page}) => {
 
   // Open the Prepare to ship section.
   const prepareToShipPanel = page.locator(
-    'sl-details[summary="Prepare to ship"]'
+    'cw-details[summary="Prepare to ship"]'
   );
   await prepareToShipPanel.click();
 
   // click 'Edit fields' button to go to the stage page.
   const editFieldsButton3 = prepareToShipPanel.locator(
-    'sl-button[href^="/guide/stage"]'
+    'cw-button[href^="/guide/stage"]'
   );
   await expect(editFieldsButton3).toBeVisible();
   await editFieldsButton3.click();
