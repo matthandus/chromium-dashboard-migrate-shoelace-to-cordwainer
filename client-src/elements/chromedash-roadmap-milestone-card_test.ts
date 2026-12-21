@@ -713,7 +713,7 @@ describe('chromedash-roadmap-milestone-card', () => {
         assert.equal(icons.length, 3);
         for (const icon of icons) {
           await icon.updateComplete;
-          const slIcon = icon.shadowRoot!.querySelector('sl-icon');
+          const slIcon = icon.shadowRoot!.querySelector('cw-icon');
           assert.exists(slIcon);
           assert.isNull(slIcon!.getAttribute('name'));
         }

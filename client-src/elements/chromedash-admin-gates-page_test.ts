@@ -18,8 +18,8 @@ import {assert, fixture} from '@open-wc/testing';
 import {DefaultApi, GateDefAdmin} from 'chromestatus-openapi';
 import {html} from 'lit';
 import sinon, {SinonStub} from 'sinon';
-import type SlButton from '@shoelace-style/shoelace/dist/components/button/button.js';
-import type SlTextarea from '@shoelace-style/shoelace/dist/components/textarea/textarea.js';
+import type CwButton from '@cordwainer/cw-elements/dist/components/button/button.js';
+import type CwTextarea from '@cordwainer/cw-elements/dist/components/textarea/textarea.js';
 import './chromedash-toast.js';
 import './chromedash-admin-gates-page.js';
 import type {ChromedashAdminGatesPage} from './chromedash-admin-gates-page.js';
@@ -85,12 +85,12 @@ describe('chromedash-admin-gates-page', () => {
     assert.equal(el.selectedGateType, 4);
 
     const textarea =
-      el.shadowRoot!.querySelector<SlTextarea>('#approvers-input');
+      el.shadowRoot!.querySelector<CwTextarea>('#approvers-input');
     assert.exists(textarea);
     assert.isTrue(textarea!.hasAttribute('readonly'));
     assert.equal(textarea!.value, 'owner@chromium.org');
 
-    const saveBtn = el.shadowRoot!.querySelector<SlButton>('#save-button');
+    const saveBtn = el.shadowRoot!.querySelector<CwButton>('#save-button');
     assert.exists(saveBtn);
     assert.isTrue(saveBtn!.hasAttribute('disabled'));
   });
@@ -114,14 +114,14 @@ describe('chromedash-admin-gates-page', () => {
     await el.updateComplete;
 
     const textarea =
-      el.shadowRoot!.querySelector<SlTextarea>('#approvers-input')!;
-    const saveBtn = el.shadowRoot!.querySelector<SlButton>('#save-button')!;
+      el.shadowRoot!.querySelector<CwTextarea>('#approvers-input')!;
+    const saveBtn = el.shadowRoot!.querySelector<CwButton>('#save-button')!;
     assert.isFalse(textarea.hasAttribute('readonly'));
     assert.isTrue(saveBtn.hasAttribute('disabled'));
 
     // Edit approvers list.
     textarea.value = 'privacy1@example.com\nprivacy3@example.com';
-    textarea.dispatchEvent(new CustomEvent('sl-input'));
+    textarea.dispatchEvent(new CustomEvent('cw-input'));
     await el.updateComplete;
 
     assert.isFalse(saveBtn.hasAttribute('disabled'));

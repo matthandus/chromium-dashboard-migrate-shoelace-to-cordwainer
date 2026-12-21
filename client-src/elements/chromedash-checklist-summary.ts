@@ -72,16 +72,16 @@ export class ChromedashChecklistSummary extends LitElement {
           border-right: 1px solid white;
         }
         #strip-chart .verified {
-          background: var(--sl-color-green-500);
+          background: var(--cw-color-green-500);
         }
         #strip-chart .ready {
-          background: var(--sl-color-blue-500);
+          background: var(--cw-color-blue-500);
         }
         #strip-chart .needs-work {
-          background: var(--sl-color-orange-500);
+          background: var(--cw-color-orange-500);
         }
         #strip-chart .preparing {
-          background: var(--sl-color-neutral-300);
+          background: var(--cw-color-neutral-300);
         }
       `,
     ];
@@ -264,10 +264,10 @@ export class ChromedashChecklistSummary extends LitElement {
         <div id="legend">
           ${this.renderLegend(numVerified, numReady, numNeedsWork, numPreparing)}
         </div>
-        <sl-button
+        <cw-button
           size="small"
           @click=${() => this.handleViewChecklist(processStage, action)}
-          >View checklist</sl-button
+          >View checklist</cw-button
         >
       </div>
     `;
@@ -276,10 +276,10 @@ export class ChromedashChecklistSummary extends LitElement {
   renderSkeleton() {
     return html`
       <div class="bubble">
-        <h3><sl-skeleton effect="sheen"></sl-skeleton></h3>
+        <h3><cw-skeleton effect="sheen"></cw-skeleton></h3>
         <p>
-          <sl-skeleton effect="sheen"></sl-skeleton>
-          <sl-skeleton effect="sheen"></sl-skeleton>
+          <cw-skeleton effect="sheen"></cw-skeleton>
+          <cw-skeleton effect="sheen"></cw-skeleton>
         </p>
       </div>
     `;

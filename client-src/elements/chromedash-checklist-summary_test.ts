@@ -17,7 +17,7 @@
 import {html} from 'lit';
 import {assert, fixture} from '@open-wc/testing';
 import sinon from 'sinon';
-import '@shoelace-style/shoelace/dist/components/dialog/dialog.js';
+import '@cordwainer/cw-elements/dist/components/dialog/dialog.js';
 import {ChromedashChecklistSummary} from './chromedash-checklist-summary.js';
 import {ChromedashPreflightDialog} from './chromedash-preflight-dialog.js';
 import './chromedash-toast.js';
@@ -135,7 +135,7 @@ describe('chromedash-checklist-summary', () => {
     assert.equal(header.textContent?.trim(), 'Checklist summary');
     const bubble = component.shadowRoot!.querySelector('.bubble');
     assert.exists(bubble);
-    assert.lengthOf(bubble.querySelectorAll('sl-skeleton'), 3);
+    assert.lengthOf(bubble.querySelectorAll('cw-skeleton'), 3);
     assert.notExists(component.shadowRoot!.querySelector('#strip-chart'));
   });
 
@@ -164,7 +164,7 @@ describe('chromedash-checklist-summary', () => {
     assert.isFalse(component.loading);
     assert.isTrue(component.loadingGates);
     assert.exists(component.shadowRoot!.querySelector('h2'));
-    assert.lengthOf(component.shadowRoot!.querySelectorAll('sl-skeleton'), 3);
+    assert.lengthOf(component.shadowRoot!.querySelectorAll('cw-skeleton'), 3);
     assert.notExists(component.shadowRoot!.querySelector('#strip-chart'));
 
     // Once getGates resolves, loadingGates becomes false and the checklist renders.
@@ -174,7 +174,7 @@ describe('chromedash-checklist-summary', () => {
 
     assert.isFalse(component.loading);
     assert.isFalse(component.loadingGates);
-    assert.lengthOf(component.shadowRoot!.querySelectorAll('sl-skeleton'), 0);
+    assert.lengthOf(component.shadowRoot!.querySelectorAll('cw-skeleton'), 0);
     assert.exists(component.shadowRoot!.querySelector('.bubble'));
     assert.exists(component.shadowRoot!.querySelector('#strip-chart'));
   });
@@ -404,7 +404,7 @@ describe('chromedash-checklist-summary', () => {
 
     const handleSpy = sinon.spy(component, 'handleViewChecklist');
     const button = component.shadowRoot!.querySelector(
-      'sl-button'
+      'cw-button'
     ) as HTMLElement;
     assert.exists(button);
     assert.equal(button.textContent?.trim(), 'View checklist');
@@ -420,7 +420,7 @@ describe('chromedash-checklist-summary', () => {
     await dialogEl.updateComplete;
     assert.isTrue(dialogEl.canVote());
     const buttons = Array.from(
-      dialogEl.shadowRoot!.querySelectorAll('sl-button')
+      dialogEl.shadowRoot!.querySelectorAll('cw-button')
     ).map(b => b.textContent?.trim());
     assert.deepEqual(buttons, ['Cancel', 'Save']);
   });

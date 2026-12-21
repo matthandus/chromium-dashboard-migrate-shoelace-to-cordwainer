@@ -36,7 +36,7 @@ test('add an origin trial stage', async ({page}) => {
   await page.waitForFunction(() => {
     const dialog = document
       .querySelector('chromedash-add-stage-dialog')
-      ?.shadowRoot?.querySelector('sl-dialog[open]');
+      ?.shadowRoot?.querySelector('cw-dialog[open]');
     const panel = dialog?.shadowRoot?.querySelector('[part~="panel"]');
     return (
       !!panel &&
@@ -46,13 +46,13 @@ test('add an origin trial stage', async ({page}) => {
   });
 
   // Select stage to create.
-  const stageSelect = page.locator('sl-select#stage_create_select');
+  const stageSelect = page.locator('cw-select#stage_create_select');
 
   // Set up a promise to wait for the dropdown to completely finish opening and positioning.
   const selectOpenedPromise = stageSelect.evaluate(
     node =>
       new Promise(resolve =>
-        node.addEventListener('sl-after-show', resolve, {once: true})
+        node.addEventListener('cw-after-show', resolve, {once: true})
       )
   );
 
@@ -63,7 +63,7 @@ test('add an origin trial stage', async ({page}) => {
 
   // Wait for the option to appear in the dropdown.
   const originTrialStageOption = page.locator(
-    'sl-select sl-option[value="150"]'
+    'cw-select cw-option[value="150"]'
   );
   await expect(originTrialStageOption).toBeVisible();
 
@@ -81,9 +81,9 @@ test('add an origin trial stage', async ({page}) => {
   await page.waitForURL('**/feature/*', {timeout: 5000});
 
   // Expand the "Origin Trial" and "Origin Trial 2" panels
-  const originTrialPanel = page.locator('sl-details[summary="Origin Trial"]');
+  const originTrialPanel = page.locator('cw-details[summary="Origin Trial"]');
   const originTrial2Panel = page.locator(
-    'sl-details[summary="Origin Trial 2"]'
+    'cw-details[summary="Origin Trial 2"]'
   );
 
   await originTrialPanel.click();
@@ -92,10 +92,10 @@ test('add an origin trial stage', async ({page}) => {
   // Wait for the expansion to finish.
   // We do this by checking if the "Edit" button inside the panel is visible.
   const editButton1 = originTrialPanel.locator(
-    'sl-button[href^="/guide/stage"]'
+    'cw-button[href^="/guide/stage"]'
   );
   const editButton2 = originTrial2Panel.locator(
-    'sl-button[href^="/guide/stage"]'
+    'cw-button[href^="/guide/stage"]'
   );
   await expect(editButton1).toBeVisible();
   await expect(editButton2).toBeVisible();

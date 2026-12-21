@@ -16,7 +16,7 @@
 
 import {LitElement, css, html, nothing} from 'lit';
 import {live} from 'lit/directives/live.js';
-import {SlInput, SlSelect} from '@shoelace-style/shoelace';
+import {CwInput, CwSelect} from '@cordwainer/cw-elements';
 import './chromedash-callout.js';
 import {
   GATE_TEAM_ORDER,
@@ -257,39 +257,39 @@ export class ChromedashPreflightDialog extends LitElement {
         .status.not_applicable,
         .status.na_self-certified,
         .status.na_self-certified_then_verified,
-        sl-select.na::part(combobox),
-        sl-select.na::part(display-input) {
+        cw-select.na::part(combobox),
+        cw-select.na::part(display-input) {
           background: var(--gate-not-applicable-background);
           color: var(--gate-not-applicable-color);
         }
 
         .status.preparing,
         .status.not_started,
-        sl-select.not_started::part(combobox),
-        sl-select.not_started::part(display-input) {
+        cw-select.not_started::part(combobox),
+        cw-select.not_started::part(display-input) {
           background: var(--gate-preparing-background);
           color: var(--gate-preparing-color);
         }
 
         .status.pending,
         .status.ready_for_review,
-        sl-select.ready_for_review::part(combobox),
-        sl-select.ready_for_review::part(display-input) {
+        cw-select.ready_for_review::part(combobox),
+        cw-select.ready_for_review::part(display-input) {
           background: var(--gate-pending-background);
           color: var(--gate-pending-color);
         }
 
         .status.needs_work,
-        sl-select.needs_work::part(combobox),
-        sl-select.needs_work::part(display-input) {
+        cw-select.needs_work::part(combobox),
+        cw-select.needs_work::part(display-input) {
           background: var(--gate-needs-work-background);
           color: var(--gate-needs-work-color);
         }
 
         .status.approved,
         .status.verified,
-        sl-select.verified::part(combobox),
-        sl-select.verified::part(display-input) {
+        cw-select.verified::part(combobox),
+        cw-select.verified::part(display-input) {
           background: var(--gate-approved-background);
           color: var(--gate-approved-color);
         }
@@ -309,7 +309,7 @@ export class ChromedashPreflightDialog extends LitElement {
           color: var(--gate-pending-color);
         }
 
-        sl-button {
+        cw-button {
           float: right;
           margin: var(--content-padding-half);
         }
@@ -348,12 +348,12 @@ export class ChromedashPreflightDialog extends LitElement {
       });
     this.requestUpdate();
     this.scrollToTop();
-    this.renderRoot.querySelector('sl-dialog')?.show();
+    this.renderRoot.querySelector('cw-dialog')?.show();
   }
 
   scrollToTop() {
     const dialogBody = this.renderRoot
-      .querySelector('sl-dialog')
+      .querySelector('cw-dialog')
       ?.shadowRoot?.querySelector<HTMLElement>('[part="body"]');
     if (dialogBody) {
       dialogBody.scrollTop = 0;
@@ -387,7 +387,7 @@ export class ChromedashPreflightDialog extends LitElement {
   }
 
   hide() {
-    this.renderRoot.querySelector('sl-dialog')?.hide();
+    this.renderRoot.querySelector('cw-dialog')?.hide();
   }
 
   handleCancel() {
@@ -486,10 +486,10 @@ export class ChromedashPreflightDialog extends LitElement {
     this._saving = true;
     const promises: Promise<any>[] = [];
     for (const prereq of this._touched) {
-      const stateEl = this.renderRoot.querySelector<SlSelect>(
+      const stateEl = this.renderRoot.querySelector<CwSelect>(
         `.state-widget[data-pi="${prereq}"]`
       );
-      const feedbackEl = this.renderRoot.querySelector<SlInput>(
+      const feedbackEl = this.renderRoot.querySelector<CwInput>(
         `.feedback-widget[data-pi="${prereq}"]`
       );
       if (stateEl) {
@@ -517,7 +517,7 @@ export class ChromedashPreflightDialog extends LitElement {
   }
 
   renderStatusMenu(item, vote) {
-    const stateEl = this.renderRoot.querySelector<SlSelect>(
+    const stateEl = this.renderRoot.querySelector<CwSelect>(
       `.state-widget[data-pi="${item.name}"]`
     );
     const state =
@@ -526,26 +526,26 @@ export class ChromedashPreflightDialog extends LitElement {
         : vote?.state || PROGRESS_VOTE_STATE.NOT_STARTED;
     const {statusClass} = this.getStatusInfo(state);
     return html`
-      <sl-select
+      <cw-select
         value=${state}
         class="state-widget ${statusClass}"
         size="small"
         data-pi=${item.name}
         ?disabled=${this._saving}
-        @sl-change="${this.handleStatusMenuChange}"
+        @cw-change="${this.handleStatusMenuChange}"
       >
-        <sl-option value=${PROGRESS_VOTE_STATE.NOT_STARTED}
-          >Not Started</sl-option
+        <cw-option value=${PROGRESS_VOTE_STATE.NOT_STARTED}
+          >Not Started</cw-option
         >
-        <sl-option value=${PROGRESS_VOTE_STATE.READY_FOR_REVIEW}
-          >Ready for review</sl-option
+        <cw-option value=${PROGRESS_VOTE_STATE.READY_FOR_REVIEW}
+          >Ready for review</cw-option
         >
-        <sl-option value=${PROGRESS_VOTE_STATE.NEEDS_WORK}
-          >Needs work</sl-option
+        <cw-option value=${PROGRESS_VOTE_STATE.NEEDS_WORK}
+          >Needs work</cw-option
         >
-        <sl-option value=${PROGRESS_VOTE_STATE.VERIFIED}>Verified</sl-option>
-        <sl-option value=${PROGRESS_VOTE_STATE.NA}>N/A</sl-option>
-      </sl-select>
+        <cw-option value=${PROGRESS_VOTE_STATE.VERIFIED}>Verified</cw-option>
+        <cw-option value=${PROGRESS_VOTE_STATE.NA}>N/A</cw-option>
+      </cw-select>
     `;
   }
 
@@ -584,22 +584,22 @@ export class ChromedashPreflightDialog extends LitElement {
       `;
     }
 
-    const feedbackEl = this.renderRoot.querySelector<SlInput>(
+    const feedbackEl = this.renderRoot.querySelector<CwInput>(
       `.feedback-widget[data-pi="${item.name}"]`
     );
     const feedback =
       this._touched.has(item.name) && feedbackEl
         ? feedbackEl.value
         : vote?.feedback || '';
-    const feedbackWidget = html` <sl-input
+    const feedbackWidget = html` <cw-input
       class="feedback-widget"
       size="small"
       data-pi=${item.name}
       ?disabled=${this._saving}
-      @sl-input="${this.handleFeedbackChange}"
-      @sl-change="${this.handleFeedbackChange}"
+      @cw-input="${this.handleFeedbackChange}"
+      @cw-change="${this.handleFeedbackChange}"
       .value=${live(feedback)}
-    ></sl-input>`;
+    ></cw-input>`;
 
     const feedbackRow =
       vote?.feedback || this.canVote()
@@ -715,26 +715,26 @@ export class ChromedashPreflightDialog extends LitElement {
     const saveText = this._saving ? 'Saving...' : 'Save';
 
     const saveButton = html`
-      <sl-button
+      <cw-button
         size="small"
         @click=${this.handleSave}
         variant="primary"
         ?disabled=${this._saving || !this._dirty}
         >${saveText}
-      </sl-button>
+      </cw-button>
     `;
     return html`
       Please address any relevant "Not started" or "Needs work" items before
       requesting review. ${stageTables} ${this.renderGatesTable(otherGates)}
       ${
         this._showProceed
-          ? html` <sl-button size="small" @click=${this.handleProceed}
-              >Proceed</sl-button
+          ? html` <cw-button size="small" @click=${this.handleProceed}
+              >Proceed</cw-button
             >`
           : nothing
       }
-      <sl-button size="small" variant="warning" @click=${this.handleCancel}
-        >Cancel</sl-button
+      <cw-button size="small" variant="warning" @click=${this.handleCancel}
+        >Cancel</cw-button
       >
       ${this.canVote() ? saveButton : nothing}
     `;
@@ -742,14 +742,14 @@ export class ChromedashPreflightDialog extends LitElement {
 
   render() {
     return html`
-      <sl-dialog
+      <cw-dialog
         class="missing-prereqs"
         label="Checklist: ${this._action?.name}"
         style="--width:fit-content"
-        @sl-initial-focus=${this.scrollToTop}
+        @cw-initial-focus=${this.scrollToTop}
       >
         ${this.renderDialogContent()}
-      </sl-dialog>
+      </cw-dialog>
     `;
   }
 }

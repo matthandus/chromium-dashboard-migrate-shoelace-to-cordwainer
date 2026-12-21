@@ -64,7 +64,7 @@ it('wraps the text in sl-tag when requested', async () => {
   expect(el).shadowDom.to.equal(
     `<a href="https://github.com/GoogleChrome/chromium-dashboard/issues/3007"
         rel="noopener noreferrer"
-        target="_blank"><sl-tag><slot>...</slot></sl-tag></a>`,
+        target="_blank"><cw-tag><slot>...</slot></cw-tag></a>`,
     {ignoreChildren: ['slot']}
   );
 });
@@ -148,7 +148,7 @@ describe('Github issue links', () => {
     expect(el).shadowDom.to.equal(
       `<a href="https://github.com/GoogleChrome/chromium-dashboard/issues/3007"
           rel="noopener noreferrer" target="_blank">
-        <sl-tooltip>
+        <cw-tooltip>
           <div slot="content">
             <div class="tooltip">
               <div>
@@ -185,20 +185,20 @@ describe('Github issue links', () => {
               </div>
             </div>
           </div>
-          <sl-tag>
+          <cw-tag>
             <img
               alt="icon"
               class="icon"
               src="https://docs.github.com/assets/cb-600/images/site/favicon.png">
-            <sl-badge size="small" variant="success">
+            <cw-badge size="small" variant="success">
               Opened
-              <sl-relative-time date="${yesterday.toISOString()}">
+              <cw-relative-time date="${yesterday.toISOString()}">
                 on ${_dateTimeFormat.format(yesterday)}
-              </sl-relative-time>
-            </sl-badge>
+              </cw-relative-time>
+            </cw-badge>
             #3007 Issue Title
-          </sl-tag>
-        </sl-tooltip>
+          </cw-tag>
+        </cw-tooltip>
       </a>`,
       {
         ignoreAttributes: ['style', 'title'],
@@ -236,19 +236,19 @@ describe('Github issue links', () => {
     expect(el).shadowDom.to.equal(
       `<a href="https://github.com/GoogleChrome/chromium-dashboard/issues/3007"
           rel="noopener noreferrer" target="_blank">
-        <sl-tooltip>
+        <cw-tooltip>
           <div slot="content">...</div>
-          <sl-tag>
+          <cw-tag>
             <img
               alt="icon"
               class="icon"
               src="https://docs.github.com/assets/cb-600/images/site/favicon.png">
-            <sl-badge size="small" variant="neutral">
+            <cw-badge size="small" variant="neutral">
               Closed
-            </sl-badge>
+            </cw-badge>
             #3007 Issue Title
-          </sl-tag>
-        </sl-tooltip>
+          </cw-tag>
+        </cw-tooltip>
       </a>`,
       {
         ignoreChildren: ['div'],
@@ -293,19 +293,19 @@ describe('Github issue links', () => {
       expect(el).shadowDom.to.equal(
         `<a href="https://github.com/w3ctag/design-reviews/issues/400"
             rel="noopener noreferrer" target="_blank">
-          <sl-tooltip>
+          <cw-tooltip>
             <div slot="content">...</div>
-            <sl-tag>
+            <cw-tag>
               <img
                 alt="icon"
                 class="icon"
                 src="https://avatars.githubusercontent.com/u/3874462?s=48&amp;v=4">
-              <sl-badge size="small" variant="danger">
+              <cw-badge size="small" variant="danger">
                 Unsatisfied
-              </sl-badge>
+              </cw-badge>
               #400 Font Table Access API
-            </sl-tag>
-          </sl-tooltip>
+            </cw-tag>
+          </cw-tooltip>
         </a>`,
         {
           ignoreChildren: ['div'],
@@ -347,19 +347,19 @@ describe('Github issue links', () => {
       expect(el).shadowDom.to.equal(
         `<a href="https://github.com/WebKit/standards-positions/issues/268"
             rel="noopener noreferrer" target="_blank">
-          <sl-tooltip>
+          <cw-tooltip>
             <div slot="content">...</div>
-            <sl-tag>
+            <cw-tag>
               <img
                 alt="icon"
                 class="icon"
                 src="https://avatars.githubusercontent.com/u/6458?s=48&amp;v=4">
-              <sl-badge size="small" variant="success">
+              <cw-badge size="small" variant="success">
                 Support
-              </sl-badge>
+              </cw-badge>
               #268 Cross-Origin Embedder Policies...credentialless"
-            </sl-tag>
-          </sl-tooltip>
+            </cw-tag>
+          </cw-tooltip>
         </a>`,
         {
           ignoreChildren: ['div'],
@@ -399,19 +399,19 @@ describe('Github issue links', () => {
       expect(el).shadowDom.to.equal(
         `<a href="https://github.com/mozilla/standards-positions/issues/975"
             rel="noopener noreferrer" target="_blank">
-          <sl-tooltip>
+          <cw-tooltip>
             <div slot="content">...</div>
-            <sl-tag>
+            <cw-tag>
               <img
                 alt="icon"
                 class="icon"
                 src="https://avatars.githubusercontent.com/u/131524?s=48&amp;v=4">
-              <sl-badge size="small" variant="neutral">
+              <cw-badge size="small" variant="neutral">
                 Neutral
-              </sl-badge>
+              </cw-badge>
               #975 The textInput event
-            </sl-tag>
-          </sl-tooltip>
+            </cw-tag>
+          </cw-tooltip>
         </a>`,
         {
           ignoreChildren: ['div'],
@@ -434,19 +434,19 @@ describe('Github issue links', () => {
       expect(el).shadowDom.to.equal(
         `<a href="https://github.com/mozilla/standards-positions/issues/975"
             rel="noopener noreferrer" target="_blank">
-          <sl-tooltip>
+          <cw-tooltip>
             <div slot="content">...</div>
-            <sl-tag>
+            <cw-tag>
               <img
                 alt="icon"
                 class="icon"
                 src="https://avatars.githubusercontent.com/u/131524?s=48&amp;v=4">
-              <sl-badge size="small" variant="neutral">
+              <cw-badge size="small" variant="neutral">
                 Closed
-              </sl-badge>
+              </cw-badge>
               #975 The textInput event
-            </sl-tag>
-          </sl-tooltip>
+            </cw-tag>
+          </cw-tooltip>
         </a>`,
         {
           ignoreChildren: ['div'],
@@ -472,22 +472,22 @@ describe('Github issue links', () => {
       expect(el).shadowDom.to.equal(
         `<a href="https://github.com/mozilla/standards-positions/issues/975"
             rel="noopener noreferrer" target="_blank">
-          <sl-tooltip>
+          <cw-tooltip>
             <div slot="content">...</div>
-            <sl-tag>
+            <cw-tag>
               <img
                 alt="icon"
                 class="icon"
                 src="https://avatars.githubusercontent.com/u/131524?s=48&amp;v=4">
-              <sl-badge size="small" variant="warning">
+              <cw-badge size="small" variant="warning">
                 Opened
-                <sl-relative-time date="${lastWeek.toISOString()}">
+                <cw-relative-time date="${lastWeek.toISOString()}">
                   on ${_dateTimeFormat.format(lastWeek)}
-                </sl-relative-time>
-              </sl-badge>
+                </cw-relative-time>
+              </cw-badge>
               #975 The textInput event
-            </sl-tag>
-          </sl-tooltip>
+            </cw-tag>
+          </cw-tooltip>
         </a>`,
         {
           ignoreChildren: ['div'],
@@ -513,22 +513,22 @@ describe('Github issue links', () => {
       expect(el).shadowDom.to.equal(
         `<a href="https://github.com/mozilla/standards-positions/issues/975"
             rel="noopener noreferrer" target="_blank">
-          <sl-tooltip>
+          <cw-tooltip>
             <div slot="content">...</div>
-            <sl-tag>
+            <cw-tag>
               <img
                 alt="icon"
                 class="icon"
                 src="https://avatars.githubusercontent.com/u/131524?s=48&amp;v=4">
-              <sl-badge size="small" variant="neutral">
+              <cw-badge size="small" variant="neutral">
                 Opened
-                <sl-relative-time date="${twoMonths.toISOString()}">
+                <cw-relative-time date="${twoMonths.toISOString()}">
                   on ${_dateTimeFormat.format(twoMonths)}
-                </sl-relative-time>
-              </sl-badge>
+                </cw-relative-time>
+              </cw-badge>
               #975 The textInput event
-            </sl-tag>
-          </sl-tooltip>
+            </cw-tag>
+          </cw-tooltip>
         </a>`,
         {
           ignoreChildren: ['div'],

@@ -17,8 +17,8 @@
 import {DefaultApiInterface, GateDefAdmin} from 'chromestatus-openapi';
 import {LitElement, css, html, nothing} from 'lit';
 import {customElement, property, state} from 'lit/decorators.js';
-import type SlSelect from '@shoelace-style/shoelace/dist/components/select/select.js';
-import type SlTextarea from '@shoelace-style/shoelace/dist/components/textarea/textarea.js';
+import type CwSelect from '@cordwainer/cw-elements/dist/components/select/select.js';
+import type CwTextarea from '@cordwainer/cw-elements/dist/components/textarea/textarea.js';
 import {SHARED_STYLES} from '../css/shared-css.js';
 import {VARS} from '../css/_vars-css.js';
 import {LAYOUT_CSS} from '../css/_layout-css.js';
@@ -156,7 +156,7 @@ export class ChromedashAdminGatesPage extends LitElement {
   }
 
   handleGateChange(e: Event) {
-    const select = e.target as SlSelect;
+    const select = e.target as CwSelect;
     const value = Number(select.value);
     if (!Number.isNaN(value)) {
       this.selectGate(value);
@@ -164,7 +164,7 @@ export class ChromedashAdminGatesPage extends LitElement {
   }
 
   handleApproversInput(e: Event) {
-    const textarea = e.target as SlTextarea;
+    const textarea = e.target as CwTextarea;
     this.editedApproversText = textarea.value;
   }
 
@@ -242,7 +242,7 @@ export class ChromedashAdminGatesPage extends LitElement {
         </dl>
 
         <div class="approvers-section">
-          <sl-textarea
+          <cw-textarea
             id="approvers-input"
             label="Reviewers (one email address per line)"
             rows="10"
@@ -250,8 +250,8 @@ export class ChromedashAdminGatesPage extends LitElement {
             .value=${this.editedApproversText}
             ?readonly=${!gate.is_editable}
             ?disabled=${this.saving}
-            @sl-input=${this.handleApproversInput}
-          ></sl-textarea>
+            @cw-input=${this.handleApproversInput}
+          ></cw-textarea>
 
           ${
             !gate.is_editable
@@ -276,7 +276,7 @@ export class ChromedashAdminGatesPage extends LitElement {
           }
 
           <div class="actions">
-            <sl-button
+            <cw-button
               id="save-button"
               variant="primary"
               ?disabled=${!gate.is_editable || !this.hasChanges || this.saving}
@@ -284,7 +284,7 @@ export class ChromedashAdminGatesPage extends LitElement {
               @click=${this.handleSave}
             >
               Save
-            </sl-button>
+            </cw-button>
           </div>
         </div>
       </div>
@@ -298,8 +298,8 @@ export class ChromedashAdminGatesPage extends LitElement {
 
     if (this.loading) {
       return html`
-        <sl-skeleton effect="sheen"></sl-skeleton>
-        <sl-skeleton effect="sheen"></sl-skeleton>
+        <cw-skeleton effect="sheen"></cw-skeleton>
+        <cw-skeleton effect="sheen"></cw-skeleton>
       `;
     }
 
@@ -310,23 +310,23 @@ export class ChromedashAdminGatesPage extends LitElement {
     const gate = this.selectedGate;
     return html`
       <div class="gate-selector">
-        <sl-select
+        <cw-select
           id="gate-select"
           label="Gate type"
           ?disabled=${this.saving}
           .value=${
             this.selectedGateType !== null ? String(this.selectedGateType) : ''
           }
-          @sl-change=${this.handleGateChange}
+          @cw-change=${this.handleGateChange}
         >
           ${this.gates.map(
             g => html`
-              <sl-option value=${String(g.gate_type)}>
+              <cw-option value=${String(g.gate_type)}>
                 ${g.name} (${g.team_name})
-              </sl-option>
+              </cw-option>
             `
           )}
-        </sl-select>
+        </cw-select>
       </div>
       ${gate ? this.renderGateDetails(gate) : nothing}
     `;

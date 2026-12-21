@@ -32,7 +32,7 @@ test('navigate to create feature page', async ({page}) => {
   await expect(menuButton).toBeVisible();
 
   // 2. Wait for the internal icon to paint
-  await expect(menuButton.locator('sl-icon svg')).toBeVisible({timeout: 20000});
+  await expect(menuButton.locator('cw-icon svg')).toBeVisible({timeout: 20000});
 
   // Take a screenshot of the content area.
   await expectScreenshot(page, 'new-feature-page');
@@ -46,11 +46,11 @@ test('enter feature name', async ({page}) => {
 
   // Expand the extra help.
   const extraHelpButton = page.locator(
-    'chromedash-form-field[name="name"] sl-icon-button'
+    'chromedash-form-field[name="name"] cw-icon-button'
   );
   // Wait for the SVG inside the Shadow DOM to be present.
   // This ensures the icon graphic has actually rendered.
-  await expect(extraHelpButton.locator('sl-icon svg')).toBeVisible({
+  await expect(extraHelpButton.locator('cw-icon svg')).toBeVisible({
     timeout: 20000,
   });
   await expect(extraHelpButton).toBeVisible();
@@ -83,12 +83,12 @@ test('test semantic checks', async ({page}) => {
   await expect(summaryLocator).toContainText('Feature summary should be');
 
   const helpIcon = page.locator(
-    'chromedash-form-field[name="name"] sl-icon-button'
+    'chromedash-form-field[name="name"] cw-icon-button'
   );
   await expect(helpIcon).toBeVisible();
   // Wait for the SVG inside the Shadow DOM to be present.
   // This ensures the icon graphic has actually rendered.
-  await expect(helpIcon.locator('sl-icon svg')).toBeVisible({timeout: 20000});
+  await expect(helpIcon.locator('cw-icon svg')).toBeVisible({timeout: 20000});
 
   // Screenshot of warnings about feature name summary length
   await expectScreenshot(page, 'warning-feature-name-and-summary-length', {
